@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🚀 Node &amp; Express API</h1>
+    <p>Evaluación Módulos 6, 7 y 8 — Backend con SQLite3 + Sequelize + JWT</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>🔐 Autenticación</h2>
+      <table>
+        <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+        <tbody>
+          <tr><td class="method post">POST</td><td>/api/auth/register</td><td>Registrar nuevo usuario</td><td>Público</td></tr>
+          <tr><td class="method post">POST</td><td>/api/auth/login</td><td>Login y obtención de JWT</td><td>Público</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>👤 Usuarios</h2>
+      <table>
+        <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+        <tbody>
+          <tr><td class="method get">GET</td><td>/api/users</td><td>Listar todos los usuarios</td><td>Admin</td></tr>
+          <tr><td class="method get">GET</td><td>/api/users/:id</td><td>Obtener usuario por ID</td><td>Autenticado</td></tr>
+          <tr><td class="method put">PUT</td><td>/api/users/:id</td><td>Actualizar usuario</td><td>Propio / Admin</td></tr>
+          <tr><td class="method delete">DELETE</td><td>/api/users/:id</td><td>Eliminar usuario</td><td>Admin</td></tr>
+          <tr><td class="method post">POST</td><td>/api/users/:id/avatar</td><td>Subir avatar (imagen)</td><td>Propio / Admin</td></tr>
+          <tr><td class="method get">GET</td><td>/api/users/:id/profile</td><td>Ver perfil extendido</td><td>Autenticado</td></tr>
+          <tr><td class="method put">PUT</td><td>/api/users/:id/profile</td><td>Actualizar perfil extendido</td><td>Propio / Admin</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>📦 Productos</h2>
+      <table>
+        <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+        <tbody>
+          <tr><td class="method get">GET</td><td>/api/products</td><td>Listar productos (con filtros)</td><td>Público</td></tr>
+          <tr><td class="method get">GET</td><td>/api/products/:id</td><td>Obtener producto por ID</td><td>Público</td></tr>
+          <tr><td class="method post">POST</td><td>/api/products</td><td>Crear producto</td><td>Autenticado</td></tr>
+          <tr><td class="method put">PUT</td><td>/api/products/:id</td><td>Actualizar producto</td><td>Dueño / Admin</td></tr>
+          <tr><td class="method delete">DELETE</td><td>/api/products/:id</td><td>Eliminar producto</td><td>Dueño / Admin</td></tr>
+          <tr><td class="method post">POST</td><td>/api/products/:id/image</td><td>Subir imagen del producto</td><td>Dueño / Admin</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>🏷️ Categorías</h2>
+      <table>
+        <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+        <tbody>
+          <tr><td class="method get">GET</td><td>/api/categories</td><td>Listar categorías</td><td>Público</td></tr>
+          <tr><td class="method get">GET</td><td>/api/categories/:id</td><td>Obtener categoría por ID</td><td>Público</td></tr>
+          <tr><td class="method post">POST</td><td>/api/categories</td><td>Crear categoría</td><td>Admin</td></tr>
+          <tr><td class="method put">PUT</td><td>/api/categories/:id</td><td>Actualizar categoría</td><td>Admin</td></tr>
+          <tr><td class="method delete">DELETE</td><td>/api/categories/:id</td><td>Eliminar categoría</td><td>Admin</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>📁 Uploads</h2>
+      <table>
+        <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+        <tbody>
+          <tr><td class="method post">POST</td><td>/api/upload</td><td>Subir archivo general (form-data, campo: file)</td><td>Autenticado</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Tipos permitidos: jpeg, jpg, png, gif, webp — Tamaño máximo: 5 MB</p>
+    </section>
+
+    <section class="card info">
+      <h2>🔑 Cómo autenticarse</h2>
+      <ol>
+        <li>Llama a <code>POST /api/auth/register</code> o <code>POST /api/auth/login</code></li>
+        <li>Copia el <code>token</code> que recibes en la respuesta</li>
+        <li>En las rutas protegidas, incluye el header: <code>Authorization: Bearer &lt;token&gt;</code></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Node.js + Express + Sequelize + SQLite3 | Módulos 6, 7 &amp; 8</p>
+  </footer>
+</body>
+</html>
